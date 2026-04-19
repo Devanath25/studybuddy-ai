@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>StudyBuddy <span>AI</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="chat-section">🤖 AI Tutor Chat</li>
+                <li data-target="quiz-section">📝 Quiz Generator</li>
+                <li data-target="schedule-section">📅 Study Schedule</li>
+                <li data-target="resources-section">📚 Resource Finder</li>
+                <li data-target="progress-section">📈 Progress Tracker</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- AI Tutor Chat Section -->
+            <section id="chat-section" class="active-section">
+                <header>
+                    <h1>AI Tutor Chat</h1>
+                    <p>Ask any subject question and I'll help you understand!</p>
+                </header>
+                <div class="chat-container">
+                    <div id="chat-box" class="chat-box">
+                        <div class="message bot"><p>Hi! I'm your StudyBuddy AI. What would you like to learn today?</p></div>
+                    </div>
+                    <div class="chat-inputArea">
+                        <input type="text" id="chat-input" placeholder="e.g., Explain photosynthesis like I'm 5">
+                        <button id="chat-send">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Generator Section -->
+            <section id="quiz-section">
+                <header>
+                    <h1>Quiz Generator</h1>
+                    <p>Test your knowledge on any topic.</p>
+                </header>
+                <div class="quiz-setup">
+                    <input type="text" id="quiz-topic" placeholder="Enter topic (e.g., World War II)">
+                    <button class="btn-primary" id="generate-quiz-btn">Generate Quiz</button>
+                </div>
+                <div id="quiz-container" style="display: none;">
+                    <div id="quiz-form"></div>
+                    <button class="btn-primary" id="submit-quiz" style="margin-top: 15px;">Submit and See Score</button>
+                </div>
+                <div id="quiz-result"></div>
+            </section>
+
+            <!-- Study Schedule Section -->
+            <section id="schedule-section">
+                <header>
+                    <h1>Study Schedule Maker</h1>
+                    <p>Plan your studies and sync with Google Calendar.</p>
+                </header>
+                <div class="schedule-form">
+                    <div class="form-group">
+                        <label>Exam Date:</label>
+                        <input type="date" id="exam-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Weak Topics (comma separated):</label>
+                        <input type="text" id="weak-topics" placeholder="Algebra, Geometry">
+                    </div>
+                    <button class="btn-primary" id="create-schedule-btn">Create Schedule</button>
+                </div>
+                <div id="schedule-result" class="result-box"></div>
+            </section>
+
+            <!-- Resource Finder Section -->
+            <section id="resources-section">
+                <header>
+                    <h1>Resource Finder</h1>
+                    <p>Find the best videos and articles for your topic.</p>
+                </header>
+                <div class="resource-search">
+                    <input type="text" id="resource-topic" placeholder="e.g., Python Basics">
+                    <button class="btn-primary" id="find-resources-btn">Find Resources</button>
+                </div>
+                <div id="resources-container" class="resources-grid">
+                    <!-- Cards will appear here -->
+                </div>
+            </section>
+
+            <!-- Progress Tracker Section -->
+            <section id="progress-section">
+                <header>
+                    <h1>Progress Tracker</h1>
+                    <p>View your quiz scores and study history.</p>
+                </header>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Quizzes Completed</h3>
+                        <p class="big-number" id="quizzes-count">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Average Score</h3>
+                        <p class="big-number" id="average-score">0%</p>
+                    </div>
+                </div>
+                <div class="history-list">
+                    <h3>Recent Activity</h3>
+                    <ul id="activity-list">
+                        <!-- Activity items -->
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
